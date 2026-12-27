@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATM VolcanoBlock Showcase</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #070b10;
+      color: #e0e6ed;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 11, 16, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(53, 167, 255, 0.28);
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #35a7ff;
+      letter-spacing: 1px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .btn {
+      background: transparent;
+      border: 1px solid rgba(53, 167, 255, 0.28);
+      color: #35a7ff;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover, .btn.active {
+      background: rgba(53, 167, 255, 0.15);
+      border-color: #35a7ff;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+      padding: 2rem;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .gallery.list {
+      grid-template-columns: 1fr;
+      max-width: 900px;
+    }
+
+    .card {
+      background: #0a0f16;
+      border: 1px solid rgba(53, 167, 255, 0.28);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(53, 167, 255, 0.2);
+      border-color: #35a7ff;
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+
+    .gallery.list .card img {
+      height: 400px;
+    }
+
+    .card-info {
+      padding: 1rem;
+    }
+
+    .card-info h3 {
+      color: #35a7ff;
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .card-info p {
+      font-size: 0.85rem;
+      color: #8a9bb0;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 95vw;
+      max-height: 85vh;
+      overflow: hidden;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 85vh;
+      object-fit: contain;
+      transition: transform 0.2s ease;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .lightbox img.dragging {
+      cursor: grabbing;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(53, 167, 255, 0.15);
+      border: 1px solid rgba(53, 167, 255, 0.28);
+      color: #35a7ff;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .lightbox-nav:hover {
+      background: rgba(53, 167, 255, 0.3);
+    }
+
+    .lightbox-nav.prev { left: 1rem; }
+    .lightbox-nav.next { right: 1rem; }
+
+    .lightbox-controls {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.8rem;
+      background: rgba(7, 11, 16, 0.9);
+      padding: 0.6rem 1rem;
+      border-radius: 30px;
+      border: 1px solid rgba(53, 167, 255, 0.28);
+    }
+
+    .lightbox-controls button {
+      background: transparent;
+      border: none;
+      color: #35a7ff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .lightbox-controls button:hover {
+      background: rgba(53, 167, 255, 0.2);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      background: transparent;
+      border: 1px solid rgba(53, 167, 255, 0.28);
+      color: #35a7ff;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background: rgba(53, 167, 255, 0.2);
+    }
+
+    .zoom-level {
+      color: #8a9bb0;
+      font-size: 0.85rem;
+      min-width: 50px;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #5a6a7a;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(53, 167, 255, 0.1);
+    }
+
+    @media (max-width: 768px) {
+      .gallery {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+      }
+      header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ATM VolcanoBlock Showcase</h1>
+    <div class="controls">
+      <button class="btn active" id="gridBtn">Grid</button>
+      <button class="btn" id="listBtn">List</button>
+    </div>
+  </header>
+
+  <main class="gallery" id="gallery"></main>
+
+  <div class="lightbox" id="lightbox">
+    <button class="close-btn" id="closeBtn">&times;</button>
+    <button class="lightbox-nav prev" id="prevBtn">&#10094;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" alt="Showcase image">
+    </div>
+    <button class="lightbox-nav next" id="nextBtn">&#10095;</button>
+    <div class="lightbox-controls">
+      <button id="zoomOut">−</button>
+      <span class="zoom-level" id="zoomLevel">100%</span>
+      <button id="zoomIn">+</button>
+      <button id="resetZoom">Reset</button>
+    </div>
+  </div>
+
+  <footer>
+    All The Mods: VolcanoBlock • Minecraft 1.19.2 • Forge
+  </footer>
+
+  <script>
+    const images = [
+      { src: 'images/01-menu.png', title: 'Main Menu', desc: 'All The Mods launcher interface' },
+      { src: 'images/02-ingame.png', title: 'In-Game World', desc: 'Orange sky with purple structures' },
+      { src: 'images/03-pause.png', title: 'Pause Menu', desc: 'Game pause screen with options' },
+      { src: 'images/04-book.png', title: 'Quest Book', desc: 'In-game guide and quest journal' },
+      { src: 'images/05-inventory.png', title: 'Inventory', desc: 'Apotheosis gear and items' },
+      { src: 'images/06-mekanism.png', title: 'Mekanism Machine', desc: 'Fluid storage and processing' },
+      { src: 'images/07-insolator.png', title: 'Phytogenic Insolator', desc: 'Plant processing machine' },
+      { src: 'images/08-energy.png', title: 'Energy Display', desc: 'RF energy levels and storage' },
+      { src: 'images/09-player.png', title: 'Player Character', desc: 'Green armored explorer' },
+      { src: 'images/10-quest.png', title: 'Quest Progression', desc: 'Food & Farming quest tree' },
+      { src: 'images/11-allthetweaks-lang.png', title: 'AllTheTweaks Lang', desc: 'Thai translation file (th_th.json)' },
+      { src: 'images/12-advgenerators-lang.png', title: 'AdvGenerators Lang', desc: 'Thai translation for Advanced Generators' },
+      { src: 'images/13-ae2-lang.png', title: 'AE2 Achievements Lang', desc: 'Thai translation for Applied Energistics 2' },
+      { src: 'images/14-mod-folders.png', title: 'Mod Folders', desc: 'Assets folder structure of the modpack' }
+    ];
+
+    const gallery = document.getElementById('gallery');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const zoomLevelEl = document.getElementById('zoomLevel');
+    let currentIndex = 0;
+    let scale = 1;
+    let isDragging = false;
+    let startX, startY, translateX = 0, translateY = 0;
+
+    function renderGallery() {
+      gallery.innerHTML = images.map((img, i) => `
+        <div class="card" data-index="${i}">
+          <img src="${img.src}" alt="${img.title}" loading="lazy">
+          <div class="card-info">
+            <h3>${img.title}</h3>
+            <p>${img.desc}</p>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('click', () => openLightbox(parseInt(card.dataset.index)));
+      });
+    }
+
+    function openLightbox(index) {
+      currentIndex = index;
+      scale = 1;
+      translateX = 0;
+      translateY = 0;
+      updateLightbox();
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateLightbox() {
+      const img = images[currentIndex];
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.title;
+      applyTransform();
+      zoomLevelEl.textContent = Math.round(scale * 100) + '%';
+    }
+
+    function applyTransform() {
+      lightboxImg.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+      scale = 1;
+      translateX = 0;
+      translateY = 0;
+    }
+
+    function nextImage() {
+      currentIndex = (currentIndex + 1) % images.length;
+      scale = 1;
+      translateX = 0;
+      translateY = 0;
+      updateLightbox();
+    }
+
+    function prevImage() {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      scale = 1;
+      translateX = 0;
+      translateY = 0;
+      updateLightbox();
+    }
+
+    document.getElementById('zoomIn').onclick = () => {
+      scale = Math.min(scale * 1.25, 5);
+      updateLightbox();
+    };
+    document.getElementById('zoomOut').onclick = () => {
+      scale = Math.max(scale / 1.25, 0.5);
+      updateLightbox();
+    };
+    document.getElementById('resetZoom').onclick = () => {
+      scale = 1;
+      translateX = 0;
+      translateY = 0;
+      updateLightbox();
+    };
+
+    lightboxImg.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY > 0 ? 0.9 : 1.1;
+      scale = Math.max(0.5, Math.min(5, scale * delta));
+      updateLightbox();
+    }, { passive: false });
+
+    lightboxImg.addEventListener('mousedown', (e) => {
+      if (scale <= 1) return;
+      isDragging = true;
+      lightboxImg.classList.add('dragging');
+      startX = e.clientX - translateX;
+      startY = e.clientY - translateY;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      translateX = e.clientX - startX;
+      translateY = e.clientY - startY;
+      applyTransform();
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+      lightboxImg.classList.remove('dragging');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('active')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') nextImage();
+      if (e.key === 'ArrowLeft') prevImage();
+      if (e.key === '+' || e.key === '=') document.getElementById('zoomIn').click();
+      if (e.key === '-' || e.key === '_') document.getElementById('zoomOut').click();
+      if (e.key === '0') document.getElementById('resetZoom').click();
+    });
+
+    document.getElementById('gridBtn').onclick = () => {
+      gallery.classList.remove('list');
+      document.getElementById('gridBtn').classList.add('active');
+      document.getElementById('listBtn').classList.remove('active');
+    };
+    document.getElementById('listBtn').onclick = () => {
+      gallery.classList.add('list');
+      document.getElementById('listBtn').classList.add('active');
+      document.getElementById('gridBtn').classList.remove('active');
+    };
+
+    document.getElementById('closeBtn').onclick = closeLightbox;
+    document.getElementById('prevBtn').onclick = prevImage;
+    document.getElementById('nextBtn').onclick = nextImage;
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    renderGallery();
+  </script>
+</body>
+</html>
