@@ -1,12 +1,9 @@
-/* =========================================================
-   THEME : ดำ + ฟ้า  (แก้สีหลักได้ที่ตัวแปรด้านล่างที่เดียว)
-   ========================================================= */
 :root {
   --bg: #000000;
-  --surface: #070b10;          /* พื้นการ์ด */
-  --blue: #35a7ff;             /* สีฟ้าหลัก */
-  --blue-ink: #001423;         /* สีตัวอักษรบนปุ่มฟ้า */
-  --line: rgba(53, 167, 255, 0.28);   /* เส้นฟ้าบาง */
+  --surface: #070b10;
+  --blue: #35a7ff;
+  --blue-ink: #001423;
+  --line: rgba(53, 167, 255, 0.28);
   --line-strong: rgba(53, 167, 255, 0.6);
   --text: #e8eef5;
   --muted: #8ea0b3;
@@ -18,9 +15,6 @@
   --gap: 24px;
 }
 
-/* =========================================================
-   BASE
-   ========================================================= */
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
@@ -69,9 +63,6 @@ img { max-width: 100%; display: block; }
   padding: 0 24px;
 }
 
-/* =========================================================
-   SECTION (ทุกส่วนมีเส้นฟ้าบางคั่นด้านบน)
-   ========================================================= */
 .section {
   padding: 88px 0;
   border-top: 1px solid var(--line);
@@ -101,7 +92,6 @@ img { max-width: 100%; display: block; }
   gap: 16px;
 }
 
-/* ช่องใส่รูป (placeholder) */
 .ph {
   width: 100%;
   height: 100%;
@@ -115,9 +105,6 @@ img { max-width: 100%; display: block; }
   width: 100%; height: 100%; object-fit: cover;
 }
 
-/* =========================================================
-   BUTTONS
-   ========================================================= */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -150,9 +137,6 @@ img { max-width: 100%; display: block; }
 }
 .round-btn:hover { background: var(--blue); color: var(--blue-ink); }
 
-/* =========================================================
-   1. HEADER  (แถบฟ้า fade ลงไปหาพื้นดำ)
-   ========================================================= */
 .site-header {
   background: linear-gradient(
     180deg,
@@ -168,7 +152,7 @@ img { max-width: 100%; display: block; }
   margin: 0 auto;
   padding: 0;
   display: flex;
-  align-items: center;          /* โปรไฟล์อยู่กึ่งกลางแนวตั้งของแถบ */
+  align-items: center;
   justify-content: space-between;
   gap: 32px;
 }
@@ -222,9 +206,6 @@ img { max-width: 100%; display: block; }
   background: rgba(53, 167, 255, 0.08);
 }
 
-/* =========================================================
-   2. ABOUT  (รูปชิดขอบขวา fade ด้านซ้าย)
-   ========================================================= */
 .about {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -243,9 +224,6 @@ img { max-width: 100%; display: block; }
           mask-image: linear-gradient(to right, transparent 0%, #000 38%);
 }
 
-/* =========================================================
-   CARD (ใช้ร่วมกันทั้ง Projects และ Activities)
-   ========================================================= */
 .card {
   display: flex;
   flex-direction: column;
@@ -266,26 +244,23 @@ img { max-width: 100%; display: block; }
 .card-body h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 8px; }
 .card-body p  { color: var(--muted); font-size: 0.98rem; }
 
-/* =========================================================
-   3. PROJECTS (slide)
-   ========================================================= */
 .track {
   display: flex;
   gap: var(--gap);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  padding: 14px 0 18px;       /* กันเงา/การยกการ์ดโดนตัด */
+  padding: 14px 0 18px;
   margin: -14px 0 -18px;
 }
 .track::-webkit-scrollbar { display: none; }
 
 .project-card {
-  flex: 0 0 calc((100% - var(--gap) * 2) / 3);   /* 3 ใบต่อหน้าจอ */
+  flex: 0 0 calc((100% - var(--gap) * 2) / 3);
   scroll-snap-align: start;
 }
-.project-card .card-media { height: 200px; }          /* รูป */
-.project-card .card-body  { min-height: 250px; }      /* ข้อความ ใหญ่กว่ารูปเล็กน้อย */
+.project-card .card-media { height: 200px; }
+.project-card .card-body  { min-height: 250px; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
 .tags span {
@@ -299,9 +274,6 @@ img { max-width: 100%; display: block; }
 
 .carousel-controls { display: flex; gap: 10px; }
 
-/* =========================================================
-   4. SKILLS
-   ========================================================= */
 .skill-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -328,7 +300,6 @@ img { max-width: 100%; display: block; }
 }
 .skill-group li:first-child { border-top: 0; }
 
-/* จุดแสดงระดับ: เปลี่ยนเลข data-level (1-5) ใน HTML */
 .dots { display: inline-flex; gap: 7px; }
 .dots i {
   width: 12px; height: 12px;
@@ -352,9 +323,6 @@ img { max-width: 100%; display: block; }
   font-weight: 600;
 }
 
-/* =========================================================
-   5. ACTIVITIES & AWARDS (3 คอลัมน์ ล้นลงแถวใหม่เอง)
-   ========================================================= */
 .activity-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -383,9 +351,6 @@ img { max-width: 100%; display: block; }
   font-weight: 500;
 }
 
-/* =========================================================
-   6. CONTACT
-   ========================================================= */
 .contact .lead { color: #c9d4e0; max-width: 620px; margin-bottom: 36px; }
 
 .contact-grid {
@@ -422,9 +387,6 @@ img { max-width: 100%; display: block; }
 .c-title { font-family: var(--font-head); font-weight: 600; font-size: 1.1rem; }
 .c-sub   { color: var(--muted); font-size: 0.92rem; word-break: break-all; }
 
-/* =========================================================
-   7. FOOTER
-   ========================================================= */
 .site-footer {
   border-top: 1px solid var(--line);
   padding: 22px 0;
@@ -451,9 +413,6 @@ img { max-width: 100%; display: block; }
 .footer-links a:hover { background: var(--blue); color: var(--blue-ink); border-color: var(--blue); }
 .footer-links .icon { width: 20px; height: 20px; }
 
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
 @media (max-width: 960px) {
   .project-card { flex-basis: calc((100% - var(--gap)) / 2); }   /* 2 ใบ */
   .activity-grid { grid-template-columns: repeat(2, 1fr); }
@@ -486,7 +445,7 @@ img { max-width: 100%; display: block; }
   .header-inner { align-items: center; }
   .main-nav { justify-content: center; margin-left: 0; }
 
-  .project-card { flex-basis: 100%; }                            /* 1 ใบ */
+  .project-card { flex-basis: 100%; }
   .activity-grid { grid-template-columns: 1fr; }
 
   .footer-inner { flex-direction: column; }
@@ -495,4 +454,29 @@ img { max-width: 100%; display: block; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+}
+
+.view-full-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 2px solid var(--line-strong);
+  background-color: #000;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.view-full-btn:hover,
+.view-full-btn:active,
+.view-full-btn:focus {
+  background-color: var(--blue);
+  color: #000;
+  border-color: var(--blue);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
 }
